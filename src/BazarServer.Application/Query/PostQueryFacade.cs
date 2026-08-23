@@ -1,4 +1,4 @@
-﻿using BazarServer.Entity.Storage;
+using BazarServer.Entity.Storage;
 using BazarServer.Infrastructure.Repository;
 using Common.Utils;
 using System.Collections.Concurrent;
@@ -141,12 +141,24 @@ namespace BazarServer.Application.Query
 		{
 			while (dicPosts.Count < count * 2)
 			{
+				int before = dicPosts.Count;
 				await CacheSomePosts(postRepository);
+				if (dicPosts.Count <= before)
+				{
+					//database has no more posts, avoid endless loop
+					break;
+				}
 			}
 
 			_ = Task.Run(() => MaintainCache(postRepository));
 
-			var ay = MyRandom.RandomList(0, dicPosts.Count, count);
+			int available = dicPosts.Count;
+			int need = Math.Min(count, available);
+			if (need <= 0)
+			{
+				return new List<Post>();
+			}
+			var ay = MyRandom.RandomList(0, available, need);
 			List<Post> res = new List<Post>();
 			foreach (var idx in ay)
 			{

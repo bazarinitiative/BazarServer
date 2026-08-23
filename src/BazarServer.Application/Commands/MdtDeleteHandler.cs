@@ -1,4 +1,4 @@
-﻿using BazarServer.Entity.Commands;
+using BazarServer.Entity.Commands;
 using BazarServer.Entity.Storage;
 using BazarServer.Infrastructure.Repository;
 using BazarServer.Infrastructure.Storage;
@@ -107,7 +107,7 @@ namespace BazarServer.Application.Commands
 					{
 						return (false, "Target not exist. You can only remove your own object.");
 					}
-					var post = await _connLike.FirstOrDefaultAsync(x => x.postID == oldLike.postID);
+					var post = await _connPost.FirstOrDefaultAsync(x => x.postID == oldLike.postID);
 					if (post == null)
 					{
 						return (false, "post not exist");
@@ -146,7 +146,7 @@ namespace BazarServer.Application.Commands
 				}
 			}
 
-			await userRepository.UpsertUserStatisticAsync(model.userID, 1);
+			await userRepository.UpsertUserStatisticAsync(model.userID, -1);
 
 			var meta = await postRepository.GetPostMeta(oldPost.postID);
 			if (meta != null)

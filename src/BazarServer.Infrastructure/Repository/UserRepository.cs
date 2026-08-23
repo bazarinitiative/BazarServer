@@ -1,4 +1,4 @@
-﻿using BazarServer.Entity.Storage;
+using BazarServer.Entity.Storage;
 using BazarServer.Infrastructure.Storage;
 using Common.Utils;
 using Microsoft.Extensions.Logging;
@@ -161,7 +161,7 @@ namespace BazarServer.Infrastructure.Repository
 			{
 				getTime = rec.getTime;
 			}
-			var ret = await _connNoti.CountAsync(x => x.notifyTime > getTime);
+			var ret = await _connNoti.CountAsync(x => x.userID == userID && x.notifyTime > getTime);
 			return ret;
 		}
 
