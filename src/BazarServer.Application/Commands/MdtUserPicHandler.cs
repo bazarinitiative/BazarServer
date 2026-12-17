@@ -1,12 +1,11 @@
 ﻿using BazarServer.Application.Commands;
+using BazarServer.Application.Common;
 using BazarServer.Entity.Commands;
 using BazarServer.Entity.Storage;
 using BazarServer.Infrastructure.Storage;
 using Common.Utils;
 using MediatR;
 using Microsoft.Extensions.Logging;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
 
 namespace BazarServer.Application.Commands
 {
@@ -50,9 +49,12 @@ namespace BazarServer.Application.Commands
 			}
 
 			var bs = Convert.FromBase64String(model.pic);
-			using var ms = new MemoryStream(bs);
-			using var img = await Image.LoadAsync(ms);
-			if (img.Width != img.Height)
+			var size = ImageHelper.TryGetSize(bs);
+			if (size == null)
+			{
+				return (false, "userPic is not a supported image");
+			}
+			if (size.Value.width != size.Value.height)
 			{
 				return (false, "userPic should be square");
 			}

@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.Configuration;
-using System.Configuration;
 
 namespace Common.Utils
 {
@@ -21,7 +20,7 @@ namespace Common.Utils
 			}
 			if (string.IsNullOrEmpty(ss))
 			{
-				ss = ConfigurationManager.AppSettings[key].ToStringSupportNull();
+				ss = System.Configuration.ConfigurationManager.AppSettings[key].ToStringSupportNull();
 			}
 			return ss;
 		}

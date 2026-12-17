@@ -1,5 +1,6 @@
 ﻿using MongoDB.Driver;
 using MongoDB.Driver.Linq;
+using System.Linq;
 using System.Linq.Expressions;
 
 namespace BazarServer.Infrastructure.Storage
@@ -48,7 +49,7 @@ namespace BazarServer.Infrastructure.Storage
 			await set.FindOneAndReplaceAsync(filter, entity, new FindOneAndReplaceOptions<TEntity>() { IsUpsert = false });
 		}
 
-		public IMongoQueryable<TEntity> GetQueryable()
+		public IQueryable<TEntity> GetQueryable()
 		{
 			return set.AsQueryable();
 		}

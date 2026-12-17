@@ -105,6 +105,17 @@
             response data, maybe null on failure.
             </summary>
         </member>
+        <member name="T:BazarServer.Application.Common.ImageHelper">
+            <summary>
+            Lightweight image size reader (PNG / JPEG / GIF / WebP / BMP).
+            Only reads image headers, never decodes pixel data.
+            </summary>
+        </member>
+        <member name="M:BazarServer.Application.Common.ImageHelper.TryGetSize(System.Byte[])">
+            <summary>
+            return (width, height) of image, or null if the data is not a supported image.
+            </summary>
+        </member>
         <member name="M:BazarServer.Application.PeerServers.IPeerManager.GetServerCount">
             <summary>
             

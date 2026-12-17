@@ -1,6 +1,7 @@
 ﻿using MongoDB.Driver;
 using MongoDB.Driver.Linq;
 using System;
+using System.Linq;
 using System.Linq.Expressions;
 
 namespace BazarServer.Infrastructure.Storage
@@ -46,7 +47,7 @@ namespace BazarServer.Infrastructure.Storage
 		/// 
 		/// </summary>
 		/// <returns></returns>
-		IMongoQueryable<TEntity> GetQueryable();
+		IQueryable<TEntity> GetQueryable();
 
 		/// <summary>
 		/// mongodb.linq do not support List.Contains, so we implement one.

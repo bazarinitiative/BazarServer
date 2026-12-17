@@ -1,6 +1,7 @@
 ﻿using BazarServer.Entity.Storage;
 using BazarServer.Infrastructure.Storage;
 using MongoDB.Driver;
+using MongoDB.Driver.Linq;
 
 namespace BazarServer.Infrastructure.Repository
 {
