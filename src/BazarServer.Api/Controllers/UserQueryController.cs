@@ -583,7 +583,11 @@ public partial class UserQueryController : BazarControllerBase
 		List<BookmarkDto> ret = new List<BookmarkDto>();
 		foreach (var item in ay)
 		{
-			var dto = dic[item.postID];
+			//the bookmarked post may not exist in storage, skip it instead of throwing KeyNotFoundException
+			if (!dic.TryGetValue(item.postID, out var dto))
+			{
+				continue;
+			}
 			ret.Add(new BookmarkDto(item, dto));
 		}
 		return Success(ret);

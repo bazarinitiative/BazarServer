@@ -107,19 +107,14 @@ namespace BazarServer.Application.Query
 			{
 				if (noti.notifyType == "Like" || noti.notifyType == "Reply" || noti.notifyType == "Mention")
 				{
-					var postID = noti.fromWhere;
-					dicDto.TryGetValue(noti.fromWhere, out var dto);
-					if (dto == null)
+					if (!dicDto.TryGetValue(noti.fromWhere, out var dto) || dto == null)
 					{
 						continue;
 					}
-					foreach (var item in ret)
+					if (ret.Any(x => x.noti.fromWhere == noti.fromWhere && x.noti.fromWho == noti.fromWho))
 					{
-						if (item.noti.fromWhere == noti.fromWhere && item.noti.fromWho == noti.fromWho)
-						{
-							//ignore dup
-							continue;
-						}
+						//ignore dup
+						continue;
 					}
 					bool isReply = (noti.notifyType == "Reply");
 					var node = new NotifyDto(noti, dto, isReply);

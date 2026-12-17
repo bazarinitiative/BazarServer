@@ -79,10 +79,7 @@ namespace BazarServer.Application.Commands
 						await userRepository.UpsertUserStatisticAsync(oldFollowing.userID, 0, 0, -1, 0);
 						await userRepository.UpsertUserStatisticAsync(oldFollowing.targetID, 0, 0, 0, -1);
 					}
-					else
-					{
-						throw new NotImplementedException();
-					}
+					//Channel following has no stored statistic counters, removing the Following record is enough
 					break;
 				case "Channel":
 					var oldChannel = await _connChannel.FirstOrDefaultAsync(x => x.userID == model.userID && x.channelID == model.targetID);
